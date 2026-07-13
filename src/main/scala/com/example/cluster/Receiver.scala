@@ -1,6 +1,8 @@
 package com.example.cluster
 
-package com.example
+
+import com.example.cluster.Sender
+
 
 import org.apache.pekko.actor.typed.*
 import org.apache.pekko.actor.typed.scaladsl.*
@@ -9,7 +11,9 @@ import org.apache.pekko.actor.typed.receptionist.*
 object Receiver {
 
   sealed trait Command
-  case class Message(text: String) extends Command
+  case object Ack extends Command
+  case class Message(text: String, replyTo: ActorRef[Sender.Command]) extends Command
+
 
   // ✅ Service Key for discovery
   val Key: ServiceKey[Command] = ServiceKey("receiver-service")
@@ -21,8 +25,9 @@ object Receiver {
       ctx.system.receptionist ! Receptionist.Register(Key, ctx.self)
 
       Behaviors.receiveMessage {
-        case Message(text) =>
+        case Message(text,replyTo) =>
           ctx.log.info(s"✅ Receiver got: $text")
+          replyTo ! Sender.Ack   // ✅ send confirmation
           Behaviors.same
       }
     }

@@ -2,6 +2,6 @@
 <project version="4">
   <component name="ScalaCompilerConfiguration">
     <option name="separateProdTestSources" value="true" />
-    <profile name="sbt 1" modules="Pekkoroadmap_gpt,Pekkoroadmap_gpt.main,Pekkoroadmap_gpt.test" />
+    <profile name="sbt 1" modules="Pekkoroadmap_gpt,Pekkoroadmap_gpt.main,Pekkoroadmap_gpt.test,pekkolearning_8365,pekkolearning_8365.main,pekkolearning_8365.test" />
   </component>
 </project>
